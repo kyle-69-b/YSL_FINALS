@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+/* ===== Base Reset ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: #d4cfc8;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.18); border-radius: 2px; }
+
+/* ===== Utility Layer ===== */
+@layer components {
+  /* Gold gradient line */
+  .gold-gradient-line {
+    @apply h-px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.6), transparent);
+  }
+
+  /* Card hover effect base */
+  .card-hover {
+    @apply transition-all duration-[450ms];
+    transition-timing-function: cubic-bezier(.25,.46,.45,.94);
+  }
+  .card-hover:hover {
+    @apply -translate-y-2;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  }
+
+  /* Button ripple */
+  .btn-ripple {
+    @apply relative overflow-hidden;
+  }
+  .btn-ripple::after {
+    content: '';
+    @apply absolute top-1/2 left-1/2 w-0 h-0 rounded-full opacity-0;
+    background: rgba(255,255,255,0.15);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+  }
+  .btn-ripple:active::after {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+
+  /* ATB button slide effect */
+  .atb-slide {
+    @apply relative overflow-hidden;
+  }
+  .atb-slide::after {
+    content: '';
+    @apply absolute inset-0;
+    background: #C9A84C;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+    z-index: 0;
+  }
+  .atb-slide:hover::after {
+    transform: translateY(0);
+  }
+  .atb-slide:hover {
+    color: #080808;
+    border-color: #C9A84C;
+  }
+  .atb-slide span {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    @apply opacity-0 translate-y-8;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* Form focus glow */
+  .form-focus-glow:focus {
+    outline: none;
+    border-color: rgba(201,168,76,0.5);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.06);
+  }
+}
